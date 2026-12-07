@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desarrollando Perú | Productora audiovisual — Sitio en construcción</title>
+<meta name="description" content="Desarrollando Perú: productora audiovisual y medio digital. Producción de video, cobertura periodística, entrevistas y transmisiones en vivo. Nuestro sitio web está en construcción.">
+<meta property="og:title" content="Desarrollando Perú — Productora audiovisual">
+<meta property="og:description" content="Estamos preparando nuestro nuevo sitio web. Muy pronto.">
+<meta name="theme-color" content="#0B1B2E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fondo:#0B1B2E; --fondo2:#0F2740; --azul:#1E8FD5; --celeste:#29ABE2;
+    --naranja:#F7941D; --rojo:#F0592A; --amarillo:#FDC82F; --texto:#EAF3FB; --suave:#9DB4CA;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:Montserrat,"Segoe UI",Arial,sans-serif; color:var(--texto);
+    background:radial-gradient(1200px 700px at 80% -10%,#16426b 0%,transparent 60%),
+               radial-gradient(900px 600px at -10% 110%,#3a1d10 0%,transparent 55%),var(--fondo);
+    min-height:100vh; display:flex; flex-direction:column; overflow-x:hidden;
+  }
+  /* bandas de película */
+  .film{height:22px;background:
+    repeating-linear-gradient(90deg,transparent 0 14px,rgba(255,255,255,.14) 14px 30px) center/100% 10px no-repeat,#050d17}
+  header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;gap:16px}
+  .rec{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.12em;color:#ff5a5a}
+  .rec i{width:11px;height:11px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 12px #ff3b3b;animation:parpadeo 1.2s infinite}
+  .tc{font-variant-numeric:tabular-nums;font-weight:500;color:var(--suave);font-size:13px;letter-spacing:.08em}
+  @keyframes parpadeo{50%{opacity:.15}}
+
+  main{flex:1;display:grid;place-items:center;padding:24px 20px 40px}
+  .visor{position:relative;width:min(860px,100%);padding:56px 40px 48px;text-align:center}
+  /* esquinas de visor de cámara */
+  .visor::before,.visor::after,.visor span.c1,.visor span.c2{content:"";position:absolute;width:42px;height:42px;border-color:rgba(234,243,251,.55);border-style:solid}
+  .visor::before{top:0;left:0;border-width:3px 0 0 3px}
+  .visor::after{bottom:0;right:0;border-width:0 3px 3px 0}
+  .visor span.c1{top:0;right:0;border-width:3px 3px 0 0}
+  .visor span.c2{bottom:0;left:0;border-width:0 0 3px 3px}
+
+  .logo{width:min(340px,78%);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
+  .marca{margin-top:14px;font-weight:900;font-size:clamp(20px,3.6vw,34px);letter-spacing:.06em;color:var(--celeste)}
+  .rubro{margin-top:6px;font-weight:500;font-size:clamp(12px,1.6vw,14px);letter-spacing:.32em;text-transform:uppercase;color:var(--suave)}
+  h1{margin-top:34px;font-weight:800;font-size:clamp(26px,4.6vw,46px);line-height:1.1}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--rojo),var(--naranja),var(--amarillo));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{margin:14px auto 0;max-width:600px;color:var(--suave);font-size:clamp(14px,1.9vw,17px);line-height:1.6}
+
+  /* ecualizador */
+  .eq{display:flex;justify-content:center;align-items:flex-end;gap:5px;height:46px;margin:30px auto 0}
+  .eq b{width:6px;border-radius:2px;background:linear-gradient(var(--amarillo),var(--rojo));animation:eq 1s ease-in-out infinite}
+  @keyframes eq{0%,100%{height:12%}50%{height:100%}}
+
+  .servicios{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+  .servicios span{padding:9px 14px;border:1px solid rgba(41,171,226,.4);border-radius:4px;font-size:13px;font-weight:700;color:var(--texto);background:rgba(30,143,213,.08)}
+
+  .progreso{margin:34px auto 0;max-width:440px}
+  .barra{height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+  .barra i{display:block;height:100%;width:72%;background:linear-gradient(90deg,var(--azul),var(--celeste),var(--amarillo));animation:carga 2.4s ease-out}
+  @keyframes carga{from{width:0}}
+  .progreso p{margin-top:8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
+
+  footer{padding:18px 20px 22px;text-align:center;font-size:12px;color:var(--suave)}
+  footer strong{color:var(--texto)}
+  @media (max-width:560px){header{padding:14px 16px}.visor{padding:44px 18px 38px}.tc{display:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+  <div class="film" aria-hidden="true"></div>
+  <header>
+    <div class="rec"><i></i>REC</div>
+    <div class="tc" id="tc">00:00:00:00</div>
+  </header>
+
+  <main>
+    <section class="visor">
+      <span class="c1" aria-hidden="true"></span><span class="c2" aria-hidden="true"></span>
+      <img class="logo" src="logo.svg" alt="Logo Desarrollando Perú">
+      <div class="marca">DESARROLLANDO PERÚ</div>
+      <div class="rubro">Productora audiovisual · Medio digital</div>
+
+      <h1>Estamos <em>editando</em><br>nuestro nuevo sitio web</h1>
+      <p class="lead">Muy pronto podrás ver aquí nuestras producciones, reportajes, entrevistas y transmisiones en vivo de todo el Perú.</p>
+
+      <div class="eq" aria-hidden="true">
+        <b style="animation-delay:-.9s"></b><b style="animation-delay:-.2s"></b><b style="animation-delay:-.6s"></b><b style="animation-delay:-.1s"></b><b style="animation-delay:-.75s"></b><b style="animation-delay:-.35s"></b><b style="animation-delay:-.5s"></b><b style="animation-delay:-.05s"></b><b style="animation-delay:-.8s"></b><b style="animation-delay:-.25s"></b><b style="animation-delay:-.65s"></b><b style="animation-delay:-.4s"></b>
+      </div>
+
+      <div class="servicios">
+        <span>Producción de video</span><span>Cobertura periodística</span><span>Entrevistas</span><span>Transmisiones en vivo</span><span>Contenido para redes</span>
+      </div>
+
+      <div class="progreso">
+        <div class="barra"><i></i></div>
+        <p>Sitio en construcción</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="anio">2026</span> <strong>Desarrollando Perú</strong> · desarrollandoperu.pe</footer>
+  <div class="film" aria-hidden="true"></div>
+
+<script>
+  document.getElementById('anio').textContent = new Date().getFullYear();
+  // código de tiempo tipo cámara (HH:MM:SS:FF)
+  (function(){
+    var el = document.getElementById('tc'), t0 = performance.now();
+    function p(n){return String(n).padStart(2,'0')}
+    function tick(now){
+      var ms = now - t0, s = Math.floor(ms/1000);
+      el.textContent = p(Math.floor(s/3600)) + ':' + p(Math.floor(s/60)%60) + ':' + p(s%60) + ':' + p(Math.floor((ms%1000)/1000*30));
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+</script>
+</body>
+</html>
