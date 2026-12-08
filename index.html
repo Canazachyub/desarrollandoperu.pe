@@ -3,109 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Desarrollando Perú — Productora audiovisual</title>
-<meta name="description" content="Desarrollando Perú: productora audiovisual y medio digital. Reportajes, entrevistas y transmisiones en vivo. Sitio en construcción.">
+<title>Desarrollando Perú</title>
+<meta name="description" content="Desarrollando Perú: Notas informativas. Estamos actualizando nuestra página web. Volveremos pronto.">
 <meta property="og:title" content="Desarrollando Perú">
-<meta property="og:description" content="Historias del Perú, contadas desde adentro">
+<meta property="og:description" content="Estamos actualizando nuestra página web. Volveremos pronto.">
 <meta property="og:image" content="logo-hero.jpg">
 <meta name="theme-color" content="#04132A">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --fondo:#04132A; --texto:#F2EBDD; --suave:#9FB0C4; --linea:rgba(242,235,221,.14);
-    --acento:#D52B1E;
-  }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
   body{
-    min-height:100vh; display:flex; flex-direction:column;
-    background:radial-gradient(70% 60% at 50% 38%,#0B2242 0%,var(--fondo) 70%);
-    color:var(--texto); font-family:"Inter Tight",Arial,sans-serif;
-    overflow-x:hidden;
+    min-height:100vh; display:grid; place-items:center; padding:16px;
+    background:#020B19; color:#F2EBDD; font-family:"Inter Tight",Arial,sans-serif;
   }
-  .barra{
-    display:flex; justify-content:space-between; align-items:center; gap:16px;
-    padding:18px clamp(16px,4vw,48px);
-    font:500 12px/1 "JetBrains Mono",monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--suave);
-    border-bottom:1px solid var(--linea);
+  .tarjeta{
+    width:min(600px,100%); background:#04132A; border:1px solid rgba(242,235,221,.10);
+    box-shadow:0 24px 60px -24px rgba(0,0,0,.8);
+    animation:entra .9s cubic-bezier(.2,.7,.2,1) both;
   }
-  .vivo{display:flex;align-items:center;gap:8px;color:var(--texto)}
-  .vivo i{width:8px;height:8px;background:var(--acento);animation:late 1.6s ease-in-out infinite}
-  @keyframes late{50%{opacity:.25}}
-
-  main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 16px 28px;text-align:center}
-  .escena{position:relative;width:min(1100px,100%);aspect-ratio:16/9}
-  .escena img,.escena video{
-    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
-    -webkit-mask-image:radial-gradient(62% 62% at 50% 46%,#000 55%,transparent 100%);
-            mask-image:radial-gradient(62% 62% at 50% 46%,#000 55%,transparent 100%);
+  @keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .escena{position:relative;aspect-ratio:2/1;overflow:hidden;border-bottom:3px solid #D52B1E}
+  .escena img,.escena video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;display:block;transform:scale(1.12)}
+  .cuerpo{padding:28px 32px 26px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end}
+  .mensaje{font-weight:600;font-size:clamp(18px,3.4vw,22px);line-height:1.25;letter-spacing:-.01em}
+  .mensaje span{display:block;color:#D52B1E;font-weight:500;margin-top:6px;font-size:.8em}
+  .datos{text-align:right;font-size:13px;line-height:1.6;color:#9FB0C4;max-width:220px}
+  .datos b{display:block;color:#F2EBDD;font-weight:500}
+  .datos a{display:block;margin-top:4px;color:#D52B1E;text-decoration:none}
+  @media (max-width:520px){
+    .cuerpo{padding-left:22px;padding-right:22px;grid-template-columns:1fr;gap:20px}
+    .datos{text-align:left;max-width:none}
   }
-  .escena img{animation:aparece 1.6s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes aparece{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
-
-  h1{
-    margin-top:clamp(-56px,-4vw,-20px); position:relative;
-    font:800 clamp(30px,5.4vw,64px)/1 "Big Shoulders Display",Impact,sans-serif;
-    letter-spacing:.01em; text-transform:uppercase;
-  }
-  .sub{margin-top:14px;max-width:560px;color:var(--suave);font-size:clamp(15px,1.8vw,17px);line-height:1.55}
-  .estado{
-    margin-top:26px; display:inline-flex; align-items:center; gap:12px;
-    font:500 12px/1 "JetBrains Mono",monospace; letter-spacing:.18em; text-transform:uppercase;
-    padding:12px 16px; border:1px solid var(--linea);
-  }
-  .estado b{color:var(--acento);font-weight:500}
-
-  footer{
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 24px;
-    padding:16px clamp(16px,4vw,48px) 20px; border-top:1px solid var(--linea);
-    font:400 12px/1.4 "JetBrains Mono",monospace; letter-spacing:.08em; color:var(--suave);
-  }
-  @media (max-width:600px){ .barra .tc{display:none} h1{margin-top:-6px} .escena{aspect-ratio:4/3;width:100%} .barra span:nth-child(2){display:none} .escena img,.escena video{-webkit-mask-image:radial-gradient(75% 62% at 50% 47%,#000 66%,transparent 100%);mask-image:radial-gradient(75% 62% at 50% 47%,#000 66%,transparent 100%)} }
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-  <div class="barra">
-    <span class="vivo"><i></i>DP · Desarrollando Perú</span>
-    <span>Costa · Sierra · Selva</span>
-    <span class="tc" id="tc">00:00:00:00</span>
-  </div>
-
-  <main>
-    <div class="escena">
-      <!-- Cuando esté la intro animada (Muse), se reemplaza por:
-           <video src="logo-intro.mp4" poster="logo-hero.jpg" autoplay muted playsinline></video> -->
-      <img src="logo-hero.jpg" alt="Logo de Desarrollando Perú">
+  <article class="tarjeta">
+    <div class="escena"><img src="logo-hero.jpg" alt="Desarrollando Perú"></div>
+    <div class="cuerpo">
+      <p class="mensaje">Estamos actualizando nuestra página web.<span>Volveremos pronto.</span></p>
+      <p class="datos"><b>Notas informativas</b>Noticias nacionales vinculadas al desarrollo<a href="https://desarrollandoperu.pe">desarrollandoperu.pe</a></p>
     </div>
-    <h1>Historias del Perú, contadas desde adentro</h1>
-    <p class="sub">Reportajes, entrevistas y transmisiones en vivo de todo el país. Estamos preparando nuestro nuevo sitio.</p>
-    <p class="estado"><b>●</b> Sitio en construcción · Muy pronto</p>
-  </main>
-
-  <footer>
-    <span>© <span id="anio">2026</span> Desarrollando Perú</span>
-    <span>Producción audiovisual · Reportajes · Entrevistas · En vivo</span>
-    <span>desarrollandoperu.pe</span>
-  </footer>
-
+  </article>
 <script>
-  document.getElementById('anio').textContent = new Date().getFullYear();
-  (function(){
-    var el = document.getElementById('tc'), t0 = performance.now();
-    function p(n){ return String(n).padStart(2,'0'); }
-    (function tick(now){
-      var ms = now - t0, s = Math.floor(ms/1000);
-      el.textContent = p(Math.floor(s/3600)) + ':' + p(Math.floor(s/60)%60) + ':' + p(s%60) + ':' + p(Math.floor(ms%1000/1000*30));
-      requestAnimationFrame(tick);
-    })(t0);
-  })();
-</script>
-<script>
-  // Si existe la intro animada (Muse), reemplaza la imagen por el video; si no, queda el logo fijo.
+  // Si existe la intro animada, reemplaza la imagen por el video; si no, queda el logo fijo.
   (function(){
     var esc = document.querySelector('.escena'), img = esc.querySelector('img');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
